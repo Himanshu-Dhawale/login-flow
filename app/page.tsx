@@ -1,65 +1,114 @@
+'use client';
+
 import Image from "next/image";
+import { useState } from "react";
+import { AccountTypeSelector } from "./components/forms/AccountTypeSelector";
+import { OTPVerification } from "./components/forms/OTPVerification";
+import { OTPInput } from "./components/forms/OTPInput";
+import { NameInput } from "./components/forms/NameInput";
+import { PasswordInput } from "./components/forms/PasswordInput";
+import { ProgressBar } from "./components/ui/ProgressBar";
+import { SuccessModal } from "./components/ui/SuccessModal";
 
 export default function Home() {
+  const [step, setStep] = useState(1);
+  const [showModal, setShowModal] = useState(false);
+
+  const totalSteps = 5;
+
+  const handleNext = () => {
+    if (step < totalSteps) {
+      setStep((s) => s + 1);
+    } else {
+      setShowModal(true);
+    }
+  };
+
+  const handleBack = () => setStep((s) => Math.max(s - 1, 1));
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="flex min-h-screen bg-gray-50 relative">
+      {showModal && <SuccessModal />}
+
+      <div className="flex flex-col justify-between pl-[80px] pt-[93px] pb-[80px] flex-1">
+        <div className="w-[489px] h-[145px] flex flex-col gap-4">
+          <h2 className="text-[#132C4A]">Let’s get started</h2>
+          <h1 className="text-4xl font-bold text-[#132C4A]">Create your account</h1>
+          <h3 className="text-[#132C4A] text-sm">
+            Follow the steps to create your account
+          </h3>
+        </div>
+
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src="/Group.png"
+          alt="hero-image"
+          width={600}
+          height={384} 
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      </div>
+
+
+      <div className="w-[708px] h-[895px] mt-[81px] bg-white rounded-[16px] shadow-md flex flex-col relative overflow-hidden z-10">
+        <div className="absolute top-0 left-0 w-full">
+          <ProgressBar progress={(step / totalSteps) * 100} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="flex flex-col flex-1 px-10 pt-10 pb-6">
+          {step === 1 && (
+            <>
+              <h2 className="text-[18px] leading-6 text-[#232A34] font-normal mb-1">
+                To join us tell us <span className="font-bold">what type of account</span>
+              </h2>
+              <p className="text-[#6A7078] text-[16px] mb-8">you are opening</p>
+              <div className="mb-16">
+                <AccountTypeSelector />
+              </div>
+            </>
+          )}
+
+          {step === 2 && (
+            <div className="mb-16 mt-4">
+              <OTPVerification />
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="mb-16 mt-4">
+              <OTPInput />
+            </div>
+          )}
+
+          {step === 4 && (
+            <div className="mb-16 mt-4">
+              <NameInput />
+            </div>
+          )}
+
+          {step === 5 && (
+            <div className="mb-16 mt-4">
+              <PasswordInput />
+            </div>
+          )}
+
+          <div className="flex justify-between items-center mt-auto">
+            <button
+              onClick={handleBack}
+              className={`w-[168px] h-12 border border-[#E6E8EC] rounded-[29px] text-[#006CFF] text-base font-medium hover:bg-gray-50 transition-colors ${
+                step === 1 ? "opacity-0 pointer-events-none" : ""
+              }`}
+            >
+              Back
+            </button>
+            <button
+              onClick={handleNext}
+              className="w-[187px] h-12 rounded-[29px] bg-[#006CFF] text-white text-base font-medium hover:bg-[#0053C7] transition-colors"
+            >
+              Continue
+            </button>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
+
