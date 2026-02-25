@@ -1,9 +1,24 @@
 import { Check, ShieldCheck } from 'lucide-react';
 
-export function SuccessModal() {
+type AccountType = 'personal' | 'business';
+
+interface SuccessModalProps {
+    accountType: AccountType;
+    email?: string;
+    name: string;
+    mobileNumber: string;
+}
+
+export function SuccessModal({ accountType, email, name, mobileNumber }: SuccessModalProps) {
+    const formattedAccountType = accountType === 'business' ? 'Business' : 'Personal';
+    const displayEmail = email && email.trim().length > 0 ? email : '—';
+    const displayName = name && name.trim().length > 0 ? name : '—';
+    const displayMobile = mobileNumber && mobileNumber.trim().length > 0 ? mobileNumber : '—';
+
     return (
         <div className="fixed inset-0 bg-[#0F172A]/80 flex items-center justify-center z-50 transition-opacity">
-<div className="bg-white rounded-[16px] w-[479px] pt-[35px] pb-[35px] px-[24px] flex flex-col items-center shadow-2xl gap-[32px] animate-in fade-in zoom-in-95 duration-200">                <div className="w-14 h-14 rounded-full border-2 border-[#006CFF] flex items-center justify-center mb-6">
+            <div className="bg-white rounded-[16px] w-[479px] pt-[35px] pb-[35px] px-[24px] flex flex-col items-center shadow-2xl gap-[32px] animate-in fade-in zoom-in-95 duration-200">
+                <div className="w-14 h-14 rounded-full border-2 border-[#006CFF] flex items-center justify-center mb-6">
                     <Check className="w-7 h-7 text-[#006CFF]" strokeWidth={2.5} />
                 </div>
 
@@ -13,19 +28,19 @@ export function SuccessModal() {
                 <div className="w-full bg-[#FAFAFA] rounded-2xl p-6 flex flex-col gap-4 mb-6">
                     <div className="flex justify-between items-center">
                         <span className="text-[14px] text-[#6A7078]">Account Type</span>
-                        <span className="text-[14px] font-medium text-[#132C4A]">Personal</span>
+                        <span className="text-[14px] font-medium text-[#132C4A]">{formattedAccountType}</span>
                     </div>
                     <div className="flex justify-between items-center">
                         <span className="text-[14px] text-[#6A7078]">Email</span>
-                        <span className="text-[14px] font-medium text-[#132C4A]">dr***@example.com</span>
+                        <span className="text-[14px] font-medium text-[#132C4A]">{displayEmail}</span>
                     </div>
                     <div className="flex justify-between items-center">
                         <span className="text-[14px] text-[#6A7078]">Name</span>
-                        <span className="text-[14px] font-medium text-[#132C4A]">John Doe</span>
+                        <span className="text-[14px] font-medium text-[#132C4A]">{displayName}</span>
                     </div>
                     <div className="flex justify-between items-center">
                         <span className="text-[14px] text-[#6A7078]">Mobile Number</span>
-                        <span className="text-[14px] font-medium text-[#132C4A]">019687290</span>
+                        <span className="text-[14px] font-medium text-[#132C4A]">{displayMobile}</span>
                     </div>
                 </div>
 

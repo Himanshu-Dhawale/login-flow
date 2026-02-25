@@ -14,6 +14,12 @@ export default function Home() {
   const [step, setStep] = useState(1);
   const [showModal, setShowModal] = useState(false);
 
+  const [accountType, setAccountType] = useState<'personal' | 'business'>('personal');
+  const [mobileNumber, setMobileNumber] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email] = useState('');
+
   const totalSteps = 5;
 
   const handleNext = () => {
@@ -28,7 +34,14 @@ export default function Home() {
 
   return (
     <div className="flex min-h-screen bg-gray-50 relative">
-      {showModal && <SuccessModal />}
+      {showModal && (
+        <SuccessModal
+          accountType={accountType}
+          email={email}
+          name={`${firstName} ${lastName}`.trim()}
+          mobileNumber={mobileNumber}
+        />
+      )}
 
       <div className="flex flex-col justify-between pl-[80px] pt-[93px] pb-[80px] flex-1">
         <div className="w-[489px] h-[145px] flex flex-col gap-4">
@@ -61,14 +74,17 @@ export default function Home() {
               </h2>
               <p className="text-[#6A7078] text-[16px] mb-8">you are opening</p>
               <div className="mb-16">
-                <AccountTypeSelector />
+                <AccountTypeSelector value={accountType} onChange={setAccountType} />
               </div>
             </>
           )}
 
           {step === 2 && (
             <div className="mb-16 mt-4">
-              <OTPVerification />
+              <OTPVerification
+                mobileNumber={mobileNumber}
+                onChangeMobileNumber={setMobileNumber}
+              />
             </div>
           )}
 
@@ -80,7 +96,12 @@ export default function Home() {
 
           {step === 4 && (
             <div className="mb-16 mt-4">
-              <NameInput />
+              <NameInput
+                firstName={firstName}
+                lastName={lastName}
+                onChangeFirstName={setFirstName}
+                onChangeLastName={setLastName}
+              />
             </div>
           )}
 

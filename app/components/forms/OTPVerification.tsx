@@ -2,7 +2,12 @@
 
 import { ChevronDown } from 'lucide-react';
 
-export function OTPVerification() {
+interface OTPVerificationProps {
+    mobileNumber: string;
+    onChangeMobileNumber: (value: string) => void;
+}
+
+export function OTPVerification({ mobileNumber, onChangeMobileNumber }: OTPVerificationProps) {
     return (
         <div className="flex flex-col">
             <h2 className="text-[24px] font-bold text-[#132C4A] mb-8">OTP Verification</h2>
@@ -16,7 +21,6 @@ export function OTPVerification() {
                     <button
                         type="button"
                         className="flex items-center justify-between w-[93px] h-[52px] px-3 border border-[#E6E8EC] rounded-xl bg-white focus:outline-none focus:border-[#006CFF] hover:border-gray-300 transition-colors"
-
                     >
                         <span className="text-base">🇺🇸</span>
                         <span className="text-[16px] text-[#232A34] font-medium">+1</span>
@@ -26,6 +30,8 @@ export function OTPVerification() {
                     <input
                         type="tel"
                         placeholder="8143989239"
+                        value={mobileNumber}
+                        onChange={(e) => onChangeMobileNumber(e.target.value)}
                         className="flex-1 h-[52px] px-4 border border-[#E6E8EC] rounded-xl bg-white text-[16px] text-[#232A34] placeholder:text-[#A0A4AB] focus:outline-none focus:border-[#006CFF] focus:ring-1 focus:ring-[#006CFF] transition-all"
                     />
                 </div>
